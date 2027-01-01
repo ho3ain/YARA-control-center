@@ -58,15 +58,15 @@ Source: seed files in `YARA_BACKEND/qa/` (`seed-doctor-booking-slots.mjs`, `seed
 
 Rules for the seed:
 - Every doctor above gets: approved status, `in_person_visit` service, location, and future slots (8 days, 09:00 to 12:00 Tehran time, 4 per day, as in the existing seed). The current seed creates slots for `dr.booking` only. That gap is the B-02 work.
-- Two Sharifi accounts exist in two seeds. Both are kept (separate accounts, separate emails), but the owner should confirm that this duplication is intended.
-- مریم صادقی: role `doctor` in the seed, but specialty "داروسازی بالینی" (a pharmacist specialty). The seed keeps `doctor`. The owner should confirm the role.
+- Two Sharifi accounts exist in two seeds. **Owner answer: keep both.** They are test accounts.
+- Sadeghi: role `doctor` in the seed, specialty "داروسازی بالینی". **Owner answer: role does not matter for the test.** The seed keeps `doctor`.
 - Profile text in these seeds (awards, experience, education) is **test data**. It is not copied into the UI. The owner rejected invented content in the product, so the UI must show only what the API returns.
-- Care staff: the list above has pharmacists only. Nurses or other staff do not exist in the seeds (PENDING DISCOVERY if they exist elsewhere).
+- **Owner answer: all accounts are test accounts, and more is better.** The seed may add more test doctors and care staff (for example nurses or other roles) to widen test coverage. Each added account must be clearly a test account, must be deterministic (fixed UUID), and must follow the same trust workflow. Nothing is taken from production data.
 
 ### D-8 Booking flow (B-03)
 - **Bookable services:** only the ones the backend returns for the provider. In the seed: `in_person_visit` only.
 - **Flow:** open doctor profile → choose service (`GET /booking/providers/{id}/services`) → choose slot (`GET /booking/providers/{id}/availability?service_type_key=in_person_visit`) → create hold (`POST /booking/holds`, TTL from service config, 15 min in the seed) → payment (`POST /booking/{id}/payment/initiate` or `/payment/wallet`, then `/payment/verify`) → booking status (lifecycle: HELD, PENDING_CONFIRMATION, CONFIRMED, …) → list (`GET /booking/mine`).
-- **Payment:** part of the flow. The seed price is 3,500,000 minor units; the currency field in the seed is PENDING DISCOVERY. The staging gateway test mode is PENDING DISCOVERY. The mobile and backend sessions must not hard-code a gateway.
+- **Payment:** part of the flow. **Currency: تومان (IRT), owner answer.** The seed price is 3,500,000 minor units. Backend confirms the minor-unit convention for IRT (PENDING). The staging gateway test mode is still open (owner has not answered). The mobile and backend sessions must not hard-code a gateway.
 - **Cancel:** `POST /booking/{id}/cancel` with optional reason, as the backend allows.
 - **Reschedule:** `POST /booking/{id}/reschedule` with `new_slot_id`. Allowed only when the cancellation policy says so (`reschedule_allowed`, `reschedule_until_minutes`, from `GET` policy data). The UI shows no rule the backend does not return.
 - **Errors:** show the real backend error message. No fake slots, no local booking state that the server does not confirm.
