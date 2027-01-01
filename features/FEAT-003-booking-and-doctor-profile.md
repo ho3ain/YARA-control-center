@@ -72,3 +72,24 @@ Rules for the seed:
 - **Errors:** show the real backend error message. No fake slots, no local booking state that the server does not confirm.
 
 Item statuses after these decisions: B-00 `READY`; B-02 `READY` (list above); B-01 `READY` (D-6); B-03 `READY` (D-8, payment currency and gateway are PENDING DISCOVERY inside the session).
+
+## B-00 accepted and decisions for B-01 and B-03 (2027-01-01)
+
+B-00 table from the mobile session (app02) is accepted. The full table is in the session report. Summary of decisions:
+
+**Restore (B-01):**
+- Services container, populated only from `GET /booking/providers/{id}/services`. Only the service types returned by the backend are shown.
+- Booking entry actions open the booking flow (B-03): the profile booking action and the booking half of the floating CTA.
+- "اولین نوبت آزاد" from the earliest slot in `GET /booking/providers/{id}/availability`. Not the hardcoded 18:30.
+
+**Keep removed (invented or no API source):** all other stat tiles, the non-`in_person_visit` service quadrants, direct messaging, reviews (preview and full screen), FAQs (including the 3-hour rule), all hardcoded fallbacks and identity or insurance claims, the hardcoded community feed with its like, bookmark, poll, and membership UI, the bookmark toggle, the share no-op, the presence dot, and the rating row. The animated tab switcher is not restored (static tabs stay).
+
+**Membership (B5):** stays removed in this scope. It needs a separate decision on the doctor-community contract.
+
+**Direct booking flag:** `parseProfessional` in `src/features/professionals/api.ts` rejects a profile unless `consultation.direct_booking_enabled === false` and `provider_selection_enabled === false`. Decision: do not change that guard. Booking goes through the `/booking/*` endpoints regardless of the profile flags. Verify against the seed that the profile returns `false`. If the backend returns `true` for any seeded doctor, report it; do not relax the guard in the mobile app.
+
+**Typecheck:** the same 166-error baseline as FEAT-002. Changed files must have zero errors, and the total must not increase.
+
+**Branch:** the mobile session is fixed to `arena/c28a3273-yara-app`. Use that branch for B-01 and B-03, in separate commits. Open one PR per item when the item is complete. Do not rename the branch.
+
+**Dependency:** B-03 tests against the seed in `YARA_BACKEND` (PR #2, pending merge by the owner). Unit tests use mocked endpoints. Device or staging tests only with a real `EXPO_PUBLIC_API_BASE_URL` provided by the owner. Do not guess a base URL.
