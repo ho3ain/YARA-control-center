@@ -5,12 +5,12 @@
 | Feature | `FEAT-002` section E |
 | Repository | `YARA_APP` |
 | Owner | Mobile agent |
-| Status | `READY` for items marked `OK-TO-START`. R-01 waits for `D-4`. |
+| Status | `READY` for all items R-01 to R-07. D-4 is resolved (header text in FEAT-002). |
 | Branch | `feat/FEAT-002-treatment-report-ui` |
 
 ## 1. Goal
 
-Implement R-02 to R-07 (R-01 after `D-4`). Each item is closed by its ID.
+Implement R-01 to R-07. Each item is closed by its ID.
 
 ## 2. Steps
 

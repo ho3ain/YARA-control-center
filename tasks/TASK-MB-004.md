@@ -5,7 +5,7 @@
 | Feature | `FEAT-003` B-00, B-01, B-03 |
 | Repository | `YARA_APP` |
 | Owner | Mobile agent |
-| Status | `READY` for B-00 only. B-01 waits for `D-6`. B-03 waits for `D-8`. |
+| Status | `READY`. D-6 and D-8 are resolved (see FEAT-003). B-03 needs the seed from `TASK-BE-002`; until it is merged, test against the existing seed and report the gap. |
 | Branch | `feat/FEAT-003-doctor-profile` |
 
 ## 1. Goal
@@ -19,9 +19,9 @@
 1. Clone `https://github.com/ho3ain/YARA-control-center` and read `features/FEAT-003-booking-and-doctor-profile.md`.
 2. Clone `YARA_APP` (branch `main`) with full history. Run `npm ci`, `npm run typecheck`, `npm test`. Record the results.
 3. **B-00:** using `git show 901c48d:<path>` and `git show bb7cdee -- <path>`, list every removed element: services quadrants, booking actions, floating CTA, any other removed section. For each one: source line in `901c48d`, the API data it needs, whether the API returns that data, and a recommendation (restore or invented). Post it as a table in the PR.
-4. Stop. Wait for `D-6`.
-5. **B-01 (after D-6):** restore only the elements the owner marks "restore". Use real data only. Booking actions open the booking flow from B-03.
-6. **B-03 (after D-8):** implement the booking flow with the real endpoints from the backend contract. Each step needs a test. Check the flow against the seed from `TASK-BE-002`.
+4. Stop and send the table to the orchestrator for confirmation. Then continue (D-6 is decided, so the restore list is in FEAT-003).
+5. **B-01:** restore only the elements listed as "Restore" in FEAT-003 D-6. Use real data only. Booking actions open the booking flow from B-03.
+6. **B-03:** implement the booking flow with the real endpoints from the backend contract. Each step needs a test. Check the flow against the seed from `TASK-BE-002`.
 7. Run `npm run typecheck`, `npm test`, `npm run lint`. Open a PR per item.
 
 ## 3. Rules

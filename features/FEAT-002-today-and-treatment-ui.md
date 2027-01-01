@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | `READY` for items marked `OK-TO-START`. Items marked `DECISION` wait for the owner. |
+| Status | `READY` for all items. Decisions D-1 to D-5 are resolved (see the orchestrator section at the end). T-12 monthly report waits for the API-002 contract (D-3). |
 | Owner | Orchestrator |
 | Repository | `YARA_APP` (mobile) |
 | Depends on | `FEAT-001` data scope (`API-001` section 4). |
@@ -35,20 +35,20 @@ Every item below has an ID. A PR closes items by ID. Each item is checked on a d
 
 | ID | Requirement (owner) | Acceptance | Status |
 | --- | --- | --- | --- |
-| T-11 | The day-status button is shown **only when Today is selected**. Replace the current modal with a **full-screen popup**, no margin, green background, with a share button (icon-only circle) and the day's report. The copy and layout depend on the user's status for the day (for example: all done, partly done, nothing scheduled, missed items). Choose the best wording for each status. | Button hidden on other days. Popup covers the full screen, green, no margin. Share button works. Five or more status variants each have their own copy, reviewed by the owner. | DECISION (copy per status, see `D-5`) |
+| T-11 | The day-status button is shown **only when Today is selected**. Replace the current modal with a **full-screen popup**, no margin, green background, with a share button (icon-only circle) and the day's report. The copy and layout depend on the user's status for the day (for example: all done, partly done, nothing scheduled, missed items). Choose the best wording for each status. | Button hidden on other days. Popup covers the full screen, green, no margin. Share button works. Five or more status variants each have their own copy, reviewed by the owner. | OK-TO-START (copy decided, `D-5`) |
 
 ## D. Today: header calendar sheet (`TASK-MB-002`)
 
 | ID | Requirement (owner) | Acceptance | Status |
 | --- | --- | --- | --- |
-| T-12 | The date icon next to the fire icon in the header opens a bottom toast/sheet with: row 1 = month navigation (left/right arrows) and the month label (for example "مهر ۱۴۰۴"); row 2 = a monthly calendar that shows days on which a medication runs out, days with an appointment or doctor visit, and the streak. Tapping a day opens **Today** on that day, with its details. The monthly report of the displayed month appears below the calendar inside the sheet. | All four markers render correctly. Tapping a day navigates Today to that day. The report below the calendar matches the displayed month. | DECISION (data sources, see `D-3`) |
-| T-13 | The streak block at the bottom of the sheet shows the streak count. A "?" icon expands the sheet and shows this text, translated to Persian: "What is a streak?" / "Mark all tasks on Today as confirmed or skipped. This keeps your streak alive." / "No tasks scheduled? Your streak continues automatically!" / "Missed a day? Resolve past tasks (up to 7 days) to restore your streak." The streak logic must match this text. | Text translated and shown. Streak logic matches the text. Conflicts are resolved first (see `D-1`). | DECISION (`D-1`) |
+| T-12 | The date icon next to the fire icon in the header opens a bottom toast/sheet with: row 1 = month navigation (left/right arrows) and the month label (for example "مهر ۱۴۰۴"); row 2 = a monthly calendar that shows days on which a medication runs out, days with an appointment or doctor visit, and the streak. Tapping a day opens **Today** on that day, with its details. The monthly report of the displayed month appears below the calendar inside the sheet. | All four markers render correctly. Tapping a day navigates Today to that day. The report below the calendar matches the displayed month. | OK-TO-START (sources decided, `D-3`; monthly report waits for API-002) |
+| T-13 | The streak block at the bottom of the sheet shows the streak count. A "?" icon expands the sheet and shows this text, translated to Persian: "What is a streak?" / "Mark all tasks on Today as confirmed or skipped. This keeps your streak alive." / "No tasks scheduled? Your streak continues automatically!" / "Missed a day? Resolve past tasks (up to 7 days) to restore your streak." The streak logic must match this text. | Text translated and shown. Streak logic matches the text. Conflicts are resolved first (see `D-1`). | OK-TO-START (`D-1` decided) |
 
 ## E. Treatment progress report (`TASK-MB-003`)
 
 | ID | Requirement (owner) | Acceptance | Status |
 | --- | --- | --- | --- |
-| R-01 | Replace the page header with a better-worded copyright header. | Header text replaced with the owner's text. | DECISION (owner provides text, `D-4`) |
+| R-01 | Replace the page header with a better-worded copyright header. | Header text replaced with the owner's text. | OK-TO-START (`D-4` decided) |
 | R-02 | The filter button moves below the tab row. Remove the word "فیلتر". The "customize cards" button at the bottom of the page moves into the filter area, and the bottom button is removed. | Filter button under tabs, no label text. Customize action available in the filter area. No bottom button. | OK-TO-START |
 | R-03 | The health recipient row has a **transparent** background (no white). In the recipient sheet: remove the recorder button, center the title, remove the subtitle. Recipients are RTL boxes. The list must include people saved **locally on this device** (not only caregiver-linked people), and the user must be able to select them and see their report. | Row transparent. Sheet title centered, no recorder, no subtitle. Local and caregiver-linked people both listed, RTL, selectable. Selecting a local person shows that person's report. | OK-TO-START |
 | R-04 | The records list is fully RTL, with Persian text right-aligned. Its overall layout stays as it is. | All boxes RTL, Persian text right-aligned. | OK-TO-START |
