@@ -74,3 +74,18 @@ Endpoints that FEAT-001 may use. Each one exists in the spec, and each one has a
 | Date | Change | By |
 | --- | --- | --- |
 | 2027-01-01 | Contract finalized for FEAT-001 scope. Verification results recorded. Status set to `APPROVED` for section 4. | Orchestrator, per owner instruction |
+
+## 8. Decisions recorded 2027-01-01 (owner-approved)
+
+These decisions answer the backend's Step 1 questions (`TASK-BE-001`).
+
+| # | Question | Decision |
+| --- | --- | --- |
+| Q1 | Which endpoint is the FEAT-001 "Today" payload? | `GET /reminders/today`. The mobile app uses it. `GET /routines/today` and the care-report endpoints are **not** in FEAT-001 scope. |
+| Q2 | Caregiver semantics (actor-owned vs subject-resolved) | Keep as implemented. Document it. No behaviour change. |
+| Q3 | Entity fields in responses (for example `claim_token`) | Document the public fields. Mark internal fields as **non-contractual**. No runtime change in FEAT-001. Removing them is a separate, changelogged change. |
+| Q4 | Adherence counts with absent statuses | Keep current behaviour (absent statuses omitted). Document it. |
+| Q5 | `attribution` keys stay camelCase | Keep. Document it. Any normalization is a separate breaking change. |
+| Q6 | Scope of Step 2 | Only the 10 endpoints in section 4. Add response schemas with Swagger decorators and `openapi:generate`. Additive change, so a minor version. Changelog entry required. Baseline refresh is deferred. |
+
+Consequence: the breaking changes in section 5 stay as they are, and each is documented in the changelog without reversal. Baseline refresh is a later owner decision.

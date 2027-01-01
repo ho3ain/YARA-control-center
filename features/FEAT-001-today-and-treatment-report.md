@@ -118,3 +118,12 @@ Results are recorded in the handoff log of this file.
 | Date | Session | Status | Next action | Blockers |
 | --- | --- | --- | --- | --- |
 | 2027-01-01 | Orchestrator | READY | Owner answers O1–O2; sessions start | — |
+
+## 12. Decisions recorded 2027-01-01
+
+- **O1:** Not yet confirmed. The mobile agent confirms the navigation target of `گزارش عملکرد و وضعیت درمان` in `TASK-MB-001` step 3.
+- **O2:** Confirmed. Device-only data stays out of scope.
+- **O3:** Owner accepted the recommendation. The two breaking changes are documented in the changelog (not reversed). Baseline refresh is deferred. FEAT-001 does not depend on it.
+- **Backend Step 1 questions Q1–Q6:** answered in `contracts/api/API-001-backend-openapi-v1.md` section 8. The backend's Step 2 may start.
+- **Panel:** impact check may start now (`TASK-AD-001`).
+- **Mobile:** steps 1–3 of `TASK-MB-001` may start now. No merge before the backend shape report is confirmed.
