@@ -135,9 +135,9 @@ Only the stacks are verified (stated by the project owner). Every other architec
 
 | # | Unknown | Needed by | Blocked items |
 | --- | --- | --- | --- |
-| D1 | Backend repository URL / owner | Orchestrator | First backend PR |
-| D2 | Mobile repository URL / owner | Orchestrator | First mobile PR |
-| D3 | Admin repository URL / owner | Orchestrator | First admin PR |
+| D1 | Backend read access — URL known (`ho3ain/YARA_BACKEND`) | Orchestrator / owner | First backend PR, discovery |
+| D2 | Mobile read access — URL known (`ho3ain/YARA_APP`) | Orchestrator / owner | First mobile PR, discovery |
+| D3 | Admin read access — URL known (`ho3ain/YARA_PANEL`) | Orchestrator / owner | First admin PR, discovery |
 | D4 | Default branch of each repository | All agents | Branch protection, PRs |
 | D5 | Package manager / runtime versions | Backend, Mobile, Admin agents | Repo profiles, CI |
 | D6 | API style and endpoints | Backend agent, clients | First contract |

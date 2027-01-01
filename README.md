@@ -76,7 +76,13 @@ templates/
 
 Verified facts are stated plainly. Unknown repository-specific facts carry the marker **`PENDING DISCOVERY`** and are tracked in the discovery backlog in `project/overview.md §8`.
 
-As of 2027-01-01, the only repositories visible under the `ho3ain` account are `YARA-control-center`, `contents`, and `robbins`. The backend, mobile, and admin repositories were **not** discoverable from this account, so their locations, branches, tooling, and interfaces remain `PENDING DISCOVERY`.
+As of 2027-01-01, the product repository URLs are known (provided by the project owner):
+
+- Backend: `https://github.com/ho3ain/YARA_BACKEND`
+- Admin panel: `https://github.com/ho3ain/YARA_PANEL`
+- Mobile app: `https://github.com/ho3ain/YARA_APP`
+
+However, the GitHub connection in this session is **not authorized to read them**. `gh api user/repos` lists only `contents`, `robbins`, `YARA-control-center`, and `bot_tala`; the three product repositories return `403`/`404`. Until read access is granted, their branches, tooling, APIs, storage, auth, and CI remain `PENDING DISCOVERY` (D1–D3).
 
 ## 7. How to contribute
 

@@ -11,7 +11,7 @@
 | Stack | React | Verified (project owner) |
 | Role | Web client application consuming the backend API | Expected — PENDING DISCOVERY |
 | Agent | `agents/admin-agent.md` | Verified |
-| Repository URL / owner | — | PENDING DISCOVERY (D3) |
+| Repository URL / owner | `https://github.com/ho3ain/YARA_PANEL` (owner-provided) | Read access denied — access required (D3) |
 | Default branch | — | PENDING DISCOVERY (D4) |
 | Package manager | — | PENDING DISCOVERY (D5) |
 | Build tool / runtime | — | PENDING DISCOVERY (D5) |

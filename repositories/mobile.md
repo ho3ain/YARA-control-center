@@ -11,7 +11,7 @@
 | Stack | React Native | Verified (project owner) |
 | Role | Client application consuming the backend API | Expected — PENDING DISCOVERY |
 | Agent | `agents/mobile-agent.md` | Verified |
-| Repository URL / owner | — | PENDING DISCOVERY (D2) |
+| Repository URL / owner | `https://github.com/ho3ain/YARA_APP` (owner-provided) | Read access denied — access required (D2) |
 | Default branch | — | PENDING DISCOVERY (D4) |
 | Package manager | — | PENDING DISCOVERY (D5) |
 | Runtime / JS engine / native targets | — | PENDING DISCOVERY (D5) |
