@@ -42,3 +42,16 @@ Rules: run steps 1 to 3 now, then stop and send me the coverage table. Do not wr
 | Date | Session | Step | Result | Next action | Blockers |
 | --- | --- | --- | --- | --- | --- |
 | 2027-01-01 | Orchestrator | — | Task created | Backend session runs steps 1 to 3 | none |
+
+## 6. Owner decisions for the calendar contract (2027-01-01)
+
+Approved by the owner. Follow exactly:
+
+1. **Caregiver permission:** the caregiver needs both `MANAGE_REMINDERS` (reminder data) and `VIEW_MEDICATIONS` (inventory data) to see the month view.
+2. **Roles:** `patient` and `caregiver` only. Pharmacists are not part of this patient calendar.
+3. **Refill runout days:** mark every day on which `depletion_estimated_at` falls in the month, even when `refill_in_progress` is true. Return `refill_in_progress` in the response so the app can show it. A stale value kept by the backend is returned as stored, and this limitation is written in the contract.
+4. **Month totals:** sums of the per-day counters, plus a month-level `completionRate` computed with the same formula as the per-day value.
+
+## 7. Appointment limitation (owner request: remove it if possible)
+
+`GET /booking/mine` returns only the latest 100 bookings and has no date filter. Do not change `/booking/mine`. Instead, the new `GET /calendar/month` endpoint returns `appointment_days` for the requested month, computed from its own query bounded by the month and the patient timezone. This removes the 100-row limit for the calendar without changing an existing endpoint. Document the source table and columns in the contract.
