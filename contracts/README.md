@@ -67,7 +67,12 @@ contracts/
 | --- | --- | --- | --- | --- | --- |
 | CANDIDATE-001 | Backend OpenAPI spec `openapi/openapi-v1.yaml` in `YARA_BACKEND` (OpenAPI 3.0.0, 920 path entries, changelog version V1.7.0) | Not yet registered. Orchestrator must decide whether to adopt it as `API-001` and verify it against the source. | V1.7.0 (per its changelog) | admin, mobile | 2027-01-01 |
 
-The backend spec was found during discovery but has not been verified against the source code or reviewed by consumers. It is not an `APPROVED` contract.
+Phase 2 static evidence (approximate, not a sign-off):
+- Spec: 920 path entries, 1,084 operations. Backend code scan: about 1,035 of about 1,071 routes found in the spec. About 36 routes exist only in code and about 49 only in the spec.
+- Mobile: all 76 literal API calls match a spec path and method.
+- Admin: about 304 of about 344 path-like literals match. Most unmatched items are UI routes.
+
+The backend spec is **not** an `APPROVED` contract. Before approval it needs: (1) the route differences resolved by the backend agent, (2) consumer review by the mobile and admin agents, and (3) an orchestrator decision recorded as `API-001` with a `DRAFT → REVIEW → APPROVED` transition.
 
 ## 9. Explicit prohibitions
 

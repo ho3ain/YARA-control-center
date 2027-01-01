@@ -84,7 +84,9 @@ As of 2027-01-01, the product repository URLs are known (provided by the project
 
 The GitHub connection in this session could not read them while they were private (`403`). The owner then made all three public for read-only discovery. Discovery Phase 1 (metadata, layout, manifests, CI, and the backend OpenAPI file count) was completed on 2027-01-01 from the public repositories. The product repositories were **not modified**.
 
-Discovery findings are recorded in `repositories/backend.md`, `repositories/mobile.md`, and `repositories/admin.md`. Items that still need reading (endpoint-level comparison, auth flows, entities, migrations, and test/CI details) remain `PENDING DISCOVERY`.
+Discovery findings are recorded in `repositories/backend.md`, `repositories/mobile.md`, and `repositories/admin.md`.
+
+**To start a new agent session:** open the role file in `agents/` (`orchestrator.md`, `backend-agent.md`, `mobile-agent.md`, `admin-agent.md`, or `qa-agent.md`) and copy the "Master prompt" section at its end into the new session. Items that still need reading (endpoint-level comparison, auth flows, entities, migrations, and test/CI details) remain `PENDING DISCOVERY`.
 
 **Action items for the owner:**
 - Decide whether the three repositories should go back to private.
