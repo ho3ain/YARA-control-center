@@ -28,3 +28,47 @@
 - **D-6** For each element in the `bb7cdee` list (from B-00): keep removed, or restore. The owner answers after the B-00 table is published.
 - **D-7** List of doctors and care staff for the seed: names, roles (doctor, pharmacist, nurse, and so on), services each offers, and clinic or location if any. Without this, the seed uses placeholder names, which the owner has already rejected.
 - **D-8** Booking flow details: which services are bookable, whether payment is part of the flow, and what happens on cancel and reschedule.
+
+## Orchestrator decisions (2027-01-01)
+
+Owner delegated these decisions. Source of truth for every item: the product repos (read-only discovery), not invented copy.
+
+### D-6 Profile restore (B-01), per element
+- **Restore** the services section, but only from the real endpoint `GET /booking/providers/{providerUserId}/services`. Only service types that exist in the backend are shown. Today the only seeded service is `in_person_visit` ("نوبت ویزیت حضوری").
+- **Restore** the booking action and the floating CTA. Both open the booking flow (B-03).
+- **Restore** "اولین نوبت آزاد" (first free slot), from the availability endpoint. This is real data.
+- **Do not restore** the eight removed service quadrants that have no backend service type (online text consult, phone consult, lab analysis, drug-interaction review, pharmacy delivery, supplement guide, and so on).
+- **Do not restore** the stat tiles "مشاوره موفق", "میانگین پاسخ", and "شاخص رضایت". They have no API source.
+- **Do not restore** the pharmacist-only service lines. Pharmacist services use the same services endpoint, so they appear only if the backend returns them.
+
+### D-7 Doctors and staff for the seed (B-02)
+Source: seed files in `YARA_BACKEND/qa/` (`seed-doctor-booking-slots.mjs`, `seed-community-doctors-posts.mjs`, `seed-manual-testing.mjs`). Fixed UUIDs. Test password convention stays as in the existing seeds (not recorded here).
+
+| Person | Role in seed | Specialty (seed) | user_id | Email |
+|---|---|---|---|---|
+| علیرضا عمرانی | doctor | قلب و عروق, پرفشاری خون, آریتمی | 70000000-0000-0000-0000-000000000701 | dr.booking@yara.health |
+| احسان باقری | doctor | قلب و عروق, مداخلات قلبی, نارسایی قلبی | 20000000-0000-0000-0000-000000000101 | dr.bagheri@yara.health |
+| مریم صادقی | doctor (flag, see below) | داروسازی بالینی, فارماکوتراپی | 20000000-0000-0000-0000-000000000102 | dr.sadeghi@yara.health |
+| علی رستمی | doctor | مغز و اعصاب, سردرد و میگرن, اختلالات خواب | 20000000-0000-0000-0000-000000000103 | dr.rostami@yara.health |
+| نیما فرهادی | doctor | غدد و متابولیسم, دیابت, تیروئید | 20000000-0000-0000-0000-000000000104 | dr.farhadi@yara.health |
+| حمیدرضا رضایی | doctor | قلب و عروق | 20000000-0000-0000-0000-000000000001 | dr.rezaei@yara.care |
+| مریم تهرانی | doctor | مغز و اعصاب | 20000000-0000-0000-0000-000000000002 | dr.tehrani@yara.care |
+| فرزاد شریفی | pharmacist | داروساز | 30000000-0000-0000-0000-000000000105 | pharm.sharifi@yara.health |
+| فرزاد شریفی | pharmacist | — | 30000000-0000-0000-0000-000000000001 | pharmacist@yara.care |
+
+Rules for the seed:
+- Every doctor above gets: approved status, `in_person_visit` service, location, and future slots (8 days, 09:00 to 12:00 Tehran time, 4 per day, as in the existing seed). The current seed creates slots for `dr.booking` only. That gap is the B-02 work.
+- Two Sharifi accounts exist in two seeds. Both are kept (separate accounts, separate emails), but the owner should confirm that this duplication is intended.
+- مریم صادقی: role `doctor` in the seed, but specialty "داروسازی بالینی" (a pharmacist specialty). The seed keeps `doctor`. The owner should confirm the role.
+- Profile text in these seeds (awards, experience, education) is **test data**. It is not copied into the UI. The owner rejected invented content in the product, so the UI must show only what the API returns.
+- Care staff: the list above has pharmacists only. Nurses or other staff do not exist in the seeds (PENDING DISCOVERY if they exist elsewhere).
+
+### D-8 Booking flow (B-03)
+- **Bookable services:** only the ones the backend returns for the provider. In the seed: `in_person_visit` only.
+- **Flow:** open doctor profile → choose service (`GET /booking/providers/{id}/services`) → choose slot (`GET /booking/providers/{id}/availability?service_type_key=in_person_visit`) → create hold (`POST /booking/holds`, TTL from service config, 15 min in the seed) → payment (`POST /booking/{id}/payment/initiate` or `/payment/wallet`, then `/payment/verify`) → booking status (lifecycle: HELD, PENDING_CONFIRMATION, CONFIRMED, …) → list (`GET /booking/mine`).
+- **Payment:** part of the flow. The seed price is 3,500,000 minor units; the currency field in the seed is PENDING DISCOVERY. The staging gateway test mode is PENDING DISCOVERY. The mobile and backend sessions must not hard-code a gateway.
+- **Cancel:** `POST /booking/{id}/cancel` with optional reason, as the backend allows.
+- **Reschedule:** `POST /booking/{id}/reschedule` with `new_slot_id`. Allowed only when the cancellation policy says so (`reschedule_allowed`, `reschedule_until_minutes`, from `GET` policy data). The UI shows no rule the backend does not return.
+- **Errors:** show the real backend error message. No fake slots, no local booking state that the server does not confirm.
+
+Item statuses after these decisions: B-00 `READY`; B-02 `READY` (list above); B-01 `READY` (D-6); B-03 `READY` (D-8, payment currency and gateway are PENDING DISCOVERY inside the session).

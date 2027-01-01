@@ -65,3 +65,17 @@ Every item below has an ID. A PR closes items by ID. Each item is checked on a d
 - **D-3 Calendar data for T-12.** Refill-runout days, appointment days, and monthly reports may need **new read endpoints**. Any new endpoint must go through a new contract first. The owner approves the scope before the backend implements it.
 - **D-4 Copyright header text** for R-01.
 - **D-5 Status copy for T-11.** The owner approves the wording for each status.
+
+## Orchestrator decisions (2027-01-01)
+
+Owner delegated these decisions ("best decision, no copy needed, new endpoints allowed"). The owner can still override any item later.
+
+| Decision | Result |
+|---|---|
+| **D-1 Streak** | Keep the **backend rule** (`GET /reminders/streak`). Change the Persian text to match it, not the backend. Text to show: "Mark all tasks as done or skipped to keep the streak. A day with no scheduled tasks does not count as a success. A missed task breaks the streak for that day." The mobile session must verify the exact "breaks" semantics against the backend before writing the text. |
+| **D-2 Fields (T-08, R-07)** | Verified in backend DTO (`src/modules/reminder-core/dto/reminder-response.dto.ts`, `medication/controllers/medicationInventory.controller.ts`). Name: `patient_medication.custom_name` and `medication.name`. Icon: `patient_medication.appearance_icon`. Color: `patient_medication.appearance_color`. Amount: `override_dose` (field is in the response DTO; mobile verifies it is populated on Today rows). Inventory: `GET /medication/my/inventory/{patientMedicationId}` returns `remaining_count`. Rule: a field that is null is not shown. If the mobile session finds a field missing in practice, the fix is an additive change through the contract, not a client guess. |
+| **D-3 Calendar data (T-12)** | Approved: new read endpoints are allowed. Each goes through a contract entry first (API-002 draft), then the backend implements it. Reuse first: streak and history from `/reminders/streak` and `/reminders/history`; appointment days from `GET /booking/mine`; refill-runout days from the inventory GET. Add one monthly read endpoint only if the reuse does not cover the monthly report. Name and shape to be decided in API-002. |
+| **D-4 Header (R-01)** | Header text: `© YARA · گزارش درمان`. |
+| **D-5 Status copy (T-11)** | Five variants (statuses as backend lowercase values): `all_done` → "همه داروهای امروز مصرف شد." · `partial` → "بخشی از داروهای امروز باقی مانده است." · `none_scheduled` → "امروز داروی برنامه‌ریزی‌شده‌ای ندارید." · `missed` → "برخی موارد از دست رفته‌اند. در صورت نیاز با پزشک خود مشورت کنید." · `pending` → "داروهای باقی‌مانده امروز را در زمان خود مصرف کنید." |
+
+Item statuses after these decisions: T-08, R-07 are `READY` (mobile verifies fields). T-11, T-12, T-13, R-01 are `READY` (decisions above). Backend work for T-12 waits for the API-002 contract entry.
