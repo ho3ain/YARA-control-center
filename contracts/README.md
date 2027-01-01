@@ -67,7 +67,9 @@ contracts/
 | --- | --- | --- | --- | --- | --- | --- |
 | `API-001` | Backend OpenAPI V1 (`YARA_BACKEND` → `openapi/openapi-v1.yaml`) | `APPROVED` for FEAT-001 scope (10 endpoints, section 4 of the file) | V1.7.0 | Mobile, Admin | Full spec published; consumer review only for FEAT-001 scope | 2027-01-01 |
 
-Details, verification results, and known issues: `contracts/api/API-001-backend-openapi-v1.md`.
+| `API-002` | Calendar month read (new `GET /calendar/month`) and inventory/booking scope (documents existing `GET /medication/my/inventory/{patientMedicationId}` and `GET /booking/mine`) | `DRAFT` | V1.8.0 (additive over API-001 V1.7.0) | Mobile | FEAT-002 T-12/T-13 header calendar sheet (D-3); inventory GET documented as API-001 §4 gap (D-2/R-07) | 2027-01-01 |
+
+Details, verification results, and known issues: `contracts/api/API-001-backend-openapi-v1.md`, `contracts/api/API-002-calendar.md`.
 
 Verification on 2027-01-01 (backend scripts on a read-only clone at `b37590f`): lint passed (0 errors, 133 warnings); code and spec paths match (920/920, 0 undocumented, 0 method mismatches); 2 breaking changes vs the stale V1.0.0 baseline are not yet in the changelog.
 
