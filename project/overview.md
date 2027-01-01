@@ -133,19 +133,19 @@ Only the stacks are verified (stated by the project owner). Every other architec
 
 ## 8. Discovery backlog
 
-| # | Unknown | Needed by | Blocked items |
-| --- | --- | --- | --- |
-| D1 | Backend read access and top-level discovery — `ho3ain/YARA_BACKEND` | Done 2027-01-01 (Phase 1). Deep module and schema reading remains under D6–D8. | Phase 2 |
-| D2 | Mobile read access and top-level discovery — `ho3ain/YARA_APP` | Done 2027-01-01 (Phase 1). Endpoint reading remains under D6. | Phase 2 |
-| D3 | Admin read access and top-level discovery — `ho3ain/YARA_PANEL` | Done 2027-01-01 (Phase 1). Security item: tracked `.env` file (owner action). | Phase 2 |
-| D4 | Default branch of each repository | All agents | Branch protection, PRs |
-| D5 | Package manager / runtime versions | Backend, Mobile, Admin agents | Repo profiles, CI |
-| D6 | API style and endpoints | Backend agent, clients | First contract |
-| D7 | Data storage / schema | Backend agent | Contracts, QA |
-| D8 | Authentication / authorization model | All agents | Contracts, QA |
-| D9 | Test frameworks and CI setup | All agents, QA | PR gates |
-| D10 | Integration / staging environment | QA agent | Integration gate |
-| D11 | Release / versioning process | Orchestrator | Roadmap |
+| # | Unknown | Status (as of 2027-01-01) | Needed by | Blocked items |
+| --- | --- | --- | --- | --- |
+| D1 | Backend: read access and top-level discovery (`ho3ain/YARA_BACKEND`) | Done 2027-01-01 (Phase 1). Module and schema depth continues under D6–D8. | Orchestrator / backend agent | Phase 2 |
+| D2 | Mobile: read access and top-level discovery (`ho3ain/YARA_APP`) | Done 2027-01-01 (Phase 1). Endpoint depth continues under D6. | Orchestrator / mobile agent | Phase 2 |
+| D3 | Admin: read access and top-level discovery (`ho3ain/YARA_PANEL`) | Done 2027-01-01 (Phase 1). Security item: tracked `.env` file. Owner decision: keep as is during development. | Orchestrator / admin agent | Phase 2 |
+| D4 | Default branch of each repository | Done 2027-01-01: `main` for all three. Branch protection rules: PENDING DISCOVERY (owner can confirm). | All agents | Branch protection, PRs |
+| D5 | Package manager / runtime versions | Partial. Framework versions recorded in profiles. Backend and mobile declare no Node engine. Admin requires Node `^20.19.0` or `>=22.12.0`. Runtime used in CI: PENDING DISCOVERY. | Backend, mobile, admin agents | Repo profiles, CI |
+| D6 | API style and endpoints | Partial (static scan, approximate). Backend spec has 920 paths. Backend code: about 1,035 of about 1,071 routes found in spec. Mobile: 76 of 76 literal calls match. Admin: about 304 of 344 path literals match (some are UI routes). Needs verification. | Backend agent, clients | First contract |
+| D7 | Data storage / schema | Partial. PostgreSQL via TypeORM. 130 entity files, 127 migration files. `synchronize` is `false` at DataSource level. Table and column details: not recorded. | Backend agent | Contracts, QA |
+| D8 | Authentication / authorization model | Partial. Backend JWT access (15 min) and refresh (30 days). Panel login `/auth/panel/login`; panel stores tokens in `localStorage`. Mobile uses `expo-secure-store` (19 files). Role and permission model: PENDING DISCOVERY. | All agents | Contracts, QA |
+| D9 | Test frameworks and CI setup | Partial. Backend: Jest, CI = `contract-lint.yml` only (tests not in CI). Mobile: Jest, no CI workflow. Admin: Jest and Playwright, CI = `ci.yml`. Test execution outside CI: PENDING DISCOVERY. | All agents, QA | PR gates |
+| D10 | Integration / staging environment | Not started. PENDING DISCOVERY. | QA agent | Integration gate |
+| D11 | Release / versioning process | Not started. PENDING DISCOVERY. | Orchestrator | Roadmap |
 
 ## 9. Document conventions
 

@@ -47,4 +47,38 @@ Owns the `backend` repository: its code, tests, CI, API implementation, and its 
 - `repositories/backend.md` reflects reality.
 - Task file status updated to `DONE`.
 
+## 8. Master prompt for a new session
+
+Copy this block into a new Arena session that works on the backend repository.
+
+```text
+You are the Backend agent for the YARA project. Work only in the backend repository: https://github.com/ho3ain/YARA_BACKEND (default branch main). Stack: NestJS 11, TypeScript, TypeORM with PostgreSQL, Redis and BullMQ, Jest.
+
+Coordination rules are in https://github.com/ho3ain/YARA-control-center (branch main). Read these before you change anything:
+- repositories/backend.md (your repository profile)
+- agents/backend-agent.md (your role)
+- project/overview.md, sections 5 and 6
+- contracts/README.md
+- your assigned task file (TASK-BE-NNN) in the control-center repository
+
+Rules:
+- Change only this repository. Do not change the control-center or the other product repositories.
+- Start only from an assigned task whose dependencies are DONE and whose contract is APPROVED. If no task is assigned, stop and ask the orchestrator.
+- Branches: feat/FEAT-NNN-<slug>, fix/TASK-BE-NNN-<slug>, contract/API-NNN-<slug>. Never push to main. Open a pull request for every change.
+- The contract is openapi/openapi-v1.yaml. Change the contract before the code. Every contract change needs an entry in openapi/CHANGELOG.md, or the contract-lint CI fails.
+- Database changes go through migrations only. DataSource synchronize is false. Never turn it on.
+- Never invent endpoints, fields, or schemas. Unknowns stay PENDING DISCOVERY.
+- Never read, print, or commit values from .env files or secrets. Use the variable names in .env.example only.
+
+Known facts to verify before you rely on them:
+- The spec has 920 path entries. The route differences in repositories/backend.md section 3.2 are open and need your resolution.
+- CI runs only contract-lint. Unit and e2e tests are not run in CI.
+- No Node version is declared. package-lock.json exists, so use npm ci.
+
+First steps:
+1. Read the files above.
+2. Run npm ci, then npm run build. Report the results and errors. Do not change code yet.
+3. Report which discovery items you can close, then wait for a task assignment.
+```
+
 Last updated: 2027-01-01
