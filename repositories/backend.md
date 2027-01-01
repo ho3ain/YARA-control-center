@@ -11,7 +11,7 @@
 | Stack | NestJS | Verified (project owner) |
 | Role | Server-side API / business logic | Expected — PENDING DISCOVERY |
 | Agent | `agents/backend-agent.md` | Verified |
-| Repository URL / owner | — | PENDING DISCOVERY (D1) |
+| Repository URL / owner | `https://github.com/ho3ain/YARA_BACKEND` (owner-provided) | Read access denied — access required (D1) |
 | Default branch | — | PENDING DISCOVERY (D4) |
 | Package manager | — | PENDING DISCOVERY (D5) |
 | Runtime / Node version | — | PENDING DISCOVERY (D5) |
