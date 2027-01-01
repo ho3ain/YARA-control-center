@@ -1,0 +1,67 @@
+# FEAT-002: Today page and treatment report — UI corrections (YARA_APP)
+
+| Field | Value |
+| --- | --- |
+| Status | `READY` for items marked `OK-TO-START`. Items marked `DECISION` wait for the owner. |
+| Owner | Orchestrator |
+| Repository | `YARA_APP` (mobile) |
+| Depends on | `FEAT-001` data scope (`API-001` section 4). |
+| Tasks | `TASK-MB-002` (Today) and `TASK-MB-003` (treatment report). |
+| Created | 2027-01-01 |
+
+Every item below has an ID. A PR closes items by ID. Each item is checked on a device before it is marked done.
+
+## A. Today: week strip and date navigation (`TASK-MB-002`)
+
+| ID | Requirement (owner) | Acceptance | Status |
+| --- | --- | --- | --- |
+| T-01 | On first load, show the **current** week. Today it shows next week. | On a fresh load, the strip contains today's week (Sun–Sat in app locale). | OK-TO-START |
+| T-02 | Today's circle: remove the square with shadow behind it. Redesign the circle cleanly. | No square or shadow behind today's circle. Selected and today states are distinct and readable. | OK-TO-START |
+| T-03 | Selecting another day: smooth animation, not an abrupt switch. | Transition uses an easing animation of 200–300 ms. No jank on a mid-range device. | OK-TO-START |
+| T-04 | "Today" button: animated carousel scroll back to today, not an instant jump. | Tapping "Today" slides the strip to today's week with the same easing as T-03. | OK-TO-START |
+| T-05 | Previous and next week buttons move to the **far left and far right edges** of the component. Today they sit beside the date text. | Left and right arrows are anchored to the component edges. The date label is centered between them. | OK-TO-START |
+| T-06 | Swiping the carousel moves exactly **one week** per swipe. Today it jumps two weeks. | One swipe = one week, forward or backward. Verified at slow and fast swipes. | OK-TO-START |
+| T-07 | When the selected day is not today, the task cards of that day replace the current cards with a slide from the right (previous day) or left (next day), like slides in a presentation. | Direction matches navigation direction. The old cards leave as the new ones enter. | OK-TO-START |
+
+## B. Today: task cards (`TASK-MB-002`)
+
+| ID | Requirement (owner) | Acceptance | Status |
+| --- | --- | --- | --- |
+| T-08 | Medication cards must show the **real** medication name, real icon, real background color, and the **real** amount of each item. Today they show a generic "داروی تجویزی" label, a fixed icon, and "1 واحد". The completed section must follow the same rule. The struck-through name and the leftover "داروی تجویزی" label in the completed section must be removed. | Name, icon, color, and amount come from the server data (`reminder.metadata` and `patient_medication`, see `API-001`). If a field is missing, show nothing for it. Never show a placeholder. | OK-TO-START (verify the fields in the API first, see `D-2`) |
+| T-09 | Remove the "تاخیر" label next to the time. For overdue items, change the **background** (not the font) to a very soft, low-opacity red, and tint the completion circle slightly red. | No "تاخیر" text. Overdue items: soft red background and red-tinted circle. Text color unchanged. | OK-TO-START |
+| T-10 | Care task cards are not RTL and do not match the design of the other cards on this page. Make them RTL and visually consistent. | Same layout, spacing, typography, and RTL alignment as medication cards. | OK-TO-START |
+
+## C. Today: day status sheet (`TASK-MB-002`)
+
+| ID | Requirement (owner) | Acceptance | Status |
+| --- | --- | --- | --- |
+| T-11 | The day-status button is shown **only when Today is selected**. Replace the current modal with a **full-screen popup**, no margin, green background, with a share button (icon-only circle) and the day's report. The copy and layout depend on the user's status for the day (for example: all done, partly done, nothing scheduled, missed items). Choose the best wording for each status. | Button hidden on other days. Popup covers the full screen, green, no margin. Share button works. Five or more status variants each have their own copy, reviewed by the owner. | DECISION (copy per status, see `D-5`) |
+
+## D. Today: header calendar sheet (`TASK-MB-002`)
+
+| ID | Requirement (owner) | Acceptance | Status |
+| --- | --- | --- | --- |
+| T-12 | The date icon next to the fire icon in the header opens a bottom toast/sheet with: row 1 = month navigation (left/right arrows) and the month label (for example "مهر ۱۴۰۴"); row 2 = a monthly calendar that shows days on which a medication runs out, days with an appointment or doctor visit, and the streak. Tapping a day opens **Today** on that day, with its details. The monthly report of the displayed month appears below the calendar inside the sheet. | All four markers render correctly. Tapping a day navigates Today to that day. The report below the calendar matches the displayed month. | DECISION (data sources, see `D-3`) |
+| T-13 | The streak block at the bottom of the sheet shows the streak count. A "?" icon expands the sheet and shows this text, translated to Persian: "What is a streak?" / "Mark all tasks on Today as confirmed or skipped. This keeps your streak alive." / "No tasks scheduled? Your streak continues automatically!" / "Missed a day? Resolve past tasks (up to 7 days) to restore your streak." The streak logic must match this text. | Text translated and shown. Streak logic matches the text. Conflicts are resolved first (see `D-1`). | DECISION (`D-1`) |
+
+## E. Treatment progress report (`TASK-MB-003`)
+
+| ID | Requirement (owner) | Acceptance | Status |
+| --- | --- | --- | --- |
+| R-01 | Replace the page header with a better-worded copyright header. | Header text replaced with the owner's text. | DECISION (owner provides text, `D-4`) |
+| R-02 | The filter button moves below the tab row. Remove the word "فیلتر". The "customize cards" button at the bottom of the page moves into the filter area, and the bottom button is removed. | Filter button under tabs, no label text. Customize action available in the filter area. No bottom button. | OK-TO-START |
+| R-03 | The health recipient row has a **transparent** background (no white). In the recipient sheet: remove the recorder button, center the title, remove the subtitle. Recipients are RTL boxes. The list must include people saved **locally on this device** (not only caregiver-linked people), and the user must be able to select them and see their report. | Row transparent. Sheet title centered, no recorder, no subtitle. Local and caregiver-linked people both listed, RTL, selectable. Selecting a local person shows that person's report. | OK-TO-START |
+| R-04 | The records list is fully RTL, with Persian text right-aligned. Its overall layout stays as it is. | All boxes RTL, Persian text right-aligned. | OK-TO-START |
+| R-05 | Charts and trends: remove the extra texts "آخرین ثبت", "امروز", and "مصرف کردم". Above the circle: if only one day was taken, show that day's date. If more days were taken, show the last 7 days. | Extra texts gone. Single-day shows date. Multi-day shows last 7 days. | OK-TO-START |
+| R-06 | The detail page of a task or medication lists **every date** on which it was taken. | Full list of dates, newest first, with a clear empty state. | OK-TO-START |
+| R-07 | Today: each medication must show its **current inventory** (for example "۱۲ عدد مانده"). Today it shows "موجودی نامشخص". | Inventory value shown from the server. If the server has none, show no inventory label. Never show "موجودی نامشخص". | OK-TO-START (verify the inventory endpoint, see `D-2`) |
+
+## F. Decisions the owner must make
+
+- **D-1 Streak rule conflict.** The owner text says: no tasks scheduled → streak continues; skipped → keeps the streak. The backend rule (`GET /reminders/streak`) says a day with zero tasks is **not** successful, and a skipped task **breaks** the day. Owner to choose:
+  - (a) keep the backend rule and change the text (recommended, no backend change), or
+  - (b) change the backend rule (behaviour change, needs contract review).
+- **D-2 Fields for T-08 and R-07.** Confirm that the reminder response (and the medication inventory endpoint) provide the name, icon, color, amount, and inventory. The mobile agent verifies this against `API-001`. If a field is missing, it becomes a backend task, not a mobile guess.
+- **D-3 Calendar data for T-12.** Refill-runout days, appointment days, and monthly reports may need **new read endpoints**. Any new endpoint must go through a new contract first. The owner approves the scope before the backend implements it.
+- **D-4 Copyright header text** for R-01.
+- **D-5 Status copy for T-11.** The owner approves the wording for each status.
