@@ -17,7 +17,7 @@ Extend the manual-test seed so that every doctor and care staff member in YARA e
 1. Clone `https://github.com/ho3ain/YARA-control-center` and read `features/FEAT-003-booking-and-doctor-profile.md`.
 2. Clone `YARA_BACKEND` (branch `main`). Read `qa/seed-doctor-booking-slots.mjs` and its test `qa/seed-doctor-booking-slots.test.mjs`. Read `docs/` for booking (`PHARMACIST_SERVICES_*` and `CONSULTATION_*` files).
 3. Investigate and report: which tables the current seed writes, which trust/approval rules it follows, and which doctor and staff rows already exist in migrations or other seeds. Do not change code yet.
-4. Use the D-7 list in `FEAT-003`. Do not add people beyond it without asking the orchestrator.
+4. Use the D-7 list in `FEAT-003`. The owner allows more test doctors and care staff (more is better). Add them as deterministic test accounts, clearly marked as test, with the same trust workflow.
 5. Extend the seed: one deterministic entry per person, the same trust workflow as the existing seed, idempotent runs, and no production use. Keep the password convention of the existing seed. Never commit real passwords for production.
 6. Add or extend the test file. Run `npm run build`, and run the seed test. Run the seed twice and check that the second run changes nothing.
 7. Open a PR referencing `TASK-BE-002` and `FEAT-003`.
@@ -25,7 +25,7 @@ Extend the manual-test seed so that every doctor and care staff member in YARA e
 ## 3. Rules
 
 - The seed is for local and staging only. It must refuse to run in production.
-- Do not invent people. Use only the list from `D-7`.
+- Do not invent production people. Test accounts beyond `D-7` are allowed when the owner says so (see `FEAT-003` D-7).
 - Never read, print, or commit `.env` values or production credentials.
 - Never push to `main`.
 

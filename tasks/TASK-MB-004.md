@@ -43,6 +43,17 @@ Rules: do step 1, 2 and 3 only now (including the B-00 table). Do not restore an
 Report the B-00 table and the npm results, then wait for my confirmation.
 ```
 
+## 4b. Next steps (decided 2027-01-01)
+
+Steps 1 to 3 are accepted (B-00 table in the session report). Continue with:
+
+1. **B-01:** restore exactly the items listed under "Restore" in `features/FEAT-003` (B-00 accepted section). Use the real endpoints. Each restored element has a test. Do not restore anything under "Keep removed".
+2. **B-03:** the booking flow. Entry points come from B-01. Steps: choose service (`GET /booking/providers/{id}/services`), choose slot (`GET /booking/providers/{id}/availability`), hold (`POST /booking/holds`), payment, and status (`GET /booking/mine`). Cancel and reschedule follow the backend policy. Errors show the real backend message.
+3. Run `npm run typecheck` (changed files must have zero errors, total not increased), `npm test`, and `npm run lint`. Report the results.
+4. Open the PR per item. Include a device or staging note for each ID, or state that it is pending a base URL.
+
+Blockers: B-03 device test needs the seed merged (`YARA_BACKEND` PR #2, owner merge) and a real `EXPO_PUBLIC_API_BASE_URL` from the owner.
+
 ## 5. Handoff log
 
 | Date | Session | Step | Result | Next action | Blockers |

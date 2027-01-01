@@ -79,3 +79,12 @@ Owner delegated these decisions ("best decision, no copy needed, new endpoints a
 | **D-5 Status copy (T-11)** | Five variants (statuses as backend lowercase values): `all_done` → "همه داروهای امروز مصرف شد." · `partial` → "بخشی از داروهای امروز باقی مانده است." · `none_scheduled` → "امروز داروی برنامه‌ریزی‌شده‌ای ندارید." · `missed` → "برخی موارد از دست رفته‌اند. در صورت نیاز با پزشک خود مشورت کنید." · `pending` → "داروهای باقی‌مانده امروز را در زمان خود مصرف کنید." |
 
 Item statuses after these decisions: T-08, R-07 are `READY` (mobile verifies fields). T-11, T-12, T-13, R-01 are `READY` (decisions above). Backend work for T-12 waits for the API-002 contract entry.
+
+## Orchestrator decisions for the implementation sessions (2027-01-01, from reports)
+
+- **Typecheck baseline (app01 report):** `YARA_APP` `main` has 166 pre-existing TypeScript errors. Not fixed in this feature. Rule: changed files must have zero errors, and the PR must not increase the total count. Repo-wide cleanup is a separate task (to be created).
+- **Amount (T-08):** show `override_dose` if set, otherwise `reminder.schedule_config.quantity_per_dose`. If both are empty, show nothing. Remove the hardcoded "1 واحد" fallback.
+- **Icon and color (T-08):** if `appearance_icon` or `appearance_color` is null, show nothing. No dosage-form glyph fallback. Color null means the card uses the neutral default style, without a fake color.
+- **Name (T-08):** the resolved name is used on pending and completed rows. Remove the hardcoded "داروی تجویزی" label on completed rows (`ReminderTimelineItem.tsx`, `TodayScreen.tsx`).
+- **Inventory (R-07):** uses `GET /medication/my/inventory/{patientMedicationId}` (`remaining_count`). A 404 means show nothing. Remove "موجودی نامشخص" from the Treatment tab.
+- **Contract (API-001 §4):** the inventory GET is added to the contract scope through `API-002`, as documentation of an existing endpoint.
