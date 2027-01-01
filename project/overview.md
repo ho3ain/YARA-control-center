@@ -135,9 +135,9 @@ Only the stacks are verified (stated by the project owner). Every other architec
 
 | # | Unknown | Needed by | Blocked items |
 | --- | --- | --- | --- |
-| D1 | Backend read access — URL known (`ho3ain/YARA_BACKEND`) | Orchestrator / owner | First backend PR, discovery |
-| D2 | Mobile read access — URL known (`ho3ain/YARA_APP`) | Orchestrator / owner | First mobile PR, discovery |
-| D3 | Admin read access — URL known (`ho3ain/YARA_PANEL`) | Orchestrator / owner | First admin PR, discovery |
+| D1 | Backend read access and top-level discovery — `ho3ain/YARA_BACKEND` | Done 2027-01-01 (Phase 1). Deep module and schema reading remains under D6–D8. | Phase 2 |
+| D2 | Mobile read access and top-level discovery — `ho3ain/YARA_APP` | Done 2027-01-01 (Phase 1). Endpoint reading remains under D6. | Phase 2 |
+| D3 | Admin read access and top-level discovery — `ho3ain/YARA_PANEL` | Done 2027-01-01 (Phase 1). Security item: tracked `.env` file (owner action). | Phase 2 |
 | D4 | Default branch of each repository | All agents | Branch protection, PRs |
 | D5 | Package manager / runtime versions | Backend, Mobile, Admin agents | Repo profiles, CI |
 | D6 | API style and endpoints | Backend agent, clients | First contract |

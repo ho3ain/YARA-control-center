@@ -82,7 +82,13 @@ As of 2027-01-01, the product repository URLs are known (provided by the project
 - Admin panel: `https://github.com/ho3ain/YARA_PANEL`
 - Mobile app: `https://github.com/ho3ain/YARA_APP`
 
-However, the GitHub connection in this session is **not authorized to read them**. `gh api user/repos` lists only `contents`, `robbins`, `YARA-control-center`, and `bot_tala`; the three product repositories return `403`/`404`. Until read access is granted, their branches, tooling, APIs, storage, auth, and CI remain `PENDING DISCOVERY` (D1–D3).
+The GitHub connection in this session could not read them while they were private (`403`). The owner then made all three public for read-only discovery. Discovery Phase 1 (metadata, layout, manifests, CI, and the backend OpenAPI file count) was completed on 2027-01-01 from the public repositories. The product repositories were **not modified**.
+
+Discovery findings are recorded in `repositories/backend.md`, `repositories/mobile.md`, and `repositories/admin.md`. Items that still need reading (endpoint-level comparison, auth flows, entities, migrations, and test/CI details) remain `PENDING DISCOVERY`.
+
+**Action items for the owner:**
+- Decide whether the three repositories should go back to private.
+- The admin repository tracks a `.env` file in Git. Check for real secrets and rotate them if needed.
 
 ## 7. How to contribute
 

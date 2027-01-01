@@ -65,7 +65,9 @@ contracts/
 
 | ID | Title | Status | Version | Consumers | Last updated |
 | --- | --- | --- | --- | --- | --- |
-| — | No contracts yet | — | — | — | — |
+| CANDIDATE-001 | Backend OpenAPI spec `openapi/openapi-v1.yaml` in `YARA_BACKEND` (OpenAPI 3.0.0, 920 path entries, changelog version V1.7.0) | Not yet registered. Orchestrator must decide whether to adopt it as `API-001` and verify it against the source. | V1.7.0 (per its changelog) | admin, mobile | 2027-01-01 |
+
+The backend spec was found during discovery but has not been verified against the source code or reviewed by consumers. It is not an `APPROVED` contract.
 
 ## 9. Explicit prohibitions
 
