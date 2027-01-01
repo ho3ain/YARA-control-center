@@ -60,3 +60,8 @@ Run the search in tasks/TASK-AD-001.md step 2, classify each hit, and write the 
 | Date | Session | Result | Next action | Blockers |
 | --- | --- | --- | --- | --- |
 | 2027-01-01 | Orchestrator | Task created | Admin session runs the impact check | — |
+
+## 8. Status (2027-01-01)
+
+- May start now.
+- Read the control center by cloning `https://github.com/ho3ain/YARA-control-center` (public). Do not use raw file URLs.

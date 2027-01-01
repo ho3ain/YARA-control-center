@@ -82,3 +82,8 @@ Start with steps 1 to 3 of tasks/TASK-MB-001.md: install, run typecheck and test
 | Date | Session | Step | Result | Next action | Blockers |
 | --- | --- | --- | --- | --- | --- |
 | 2027-01-01 | Orchestrator | — | Task created | Mobile session starts steps 1–3 | Shape report from TASK-BE-001 before merge |
+
+## 8. Status (2027-01-01)
+
+- Steps 1–3 may start now. Before step 4, wait for the backend shape report to be confirmed.
+- Read the control center by cloning `https://github.com/ho3ain/YARA-control-center` (public). Do not use raw file URLs.

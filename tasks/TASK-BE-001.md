@@ -83,3 +83,11 @@ Do step 1 first and report the shape table. Do not start step 2 until the orches
 | Date | Session | Step | Result | Next action | Blockers |
 | --- | --- | --- | --- | --- | --- |
 | 2027-01-01 | Orchestrator | — | Task created | Backend session starts step 1 | — |
+
+## 8. Step 1 result and decisions (2027-01-01)
+
+- Step 1 shape table: delivered by the backend session. Gap: all 10 endpoints have an empty `200` in the spec.
+- Decisions Q1–Q6: `contracts/api/API-001-backend-openapi-v1.md` section 8.
+- **Step 2 may start now.** Scope: the 10 endpoints in `API-001` section 4. Add response schemas with Swagger decorators and `npm run openapi:generate`. Document internal fields as non-contractual. No runtime behaviour change. Add a changelog entry. Keep `openapi:lint` and `openapi:validate-paths` passing.
+- Do **not** refresh the baseline file.
+- Read the control center by cloning `https://github.com/ho3ain/YARA-control-center` (now public). Do not use raw file URLs.
