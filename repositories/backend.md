@@ -46,15 +46,9 @@
 - Spec changelog: current version **V1.7.0** (per `openapi/CHANGELOG.md`). Baseline file still records V1.0.0.
 - Spec security scheme: bearer (`securitySchemes.bearer`).
 
-### 3.2 Route consistency (Phase 2, approximate)
+### 3.2 Route consistency (verified 2027-01-01)
 
-A static scan of controller decorators found about **1,071 routes**. Compared by method and path:
-
-- About **1,035** routes appear in the spec.
-- About **36** appear in code but not in the spec.
-- About **49** appear in the spec but not in code.
-
-This scan is approximate. Some controller paths are built from constants, so it can miss routes or report false differences. The result is a lead for verification, not a finding. Owner: backend agent (D6).
+The backend's own scripts on a read-only clone at `b37590f` report: **920 code paths, 920 spec paths, 0 undocumented, 0 method mismatches**. The earlier text scan (about 1,071 vs 1,084) was wrong and is superseded. Details: `contracts/api/API-001-backend-openapi-v1.md`.
 
 ### 3.3 Consumes
 
@@ -99,7 +93,8 @@ Values are intentionally not recorded.
 
 ## 8. Open discovery items
 
-- [ ] Resolve the route differences in section 3.2 by reading the listed controllers (D6)
+- [ ] Record the 2 breaking changes vs baseline (`/auth/dev-login` removed; `RegisterInstallDto` secret requirement relaxed) in the changelog, and decide on the baseline refresh (owner decision, see API-001 section 5)
+- [ ] Confirm response shapes of the FEAT-001 endpoints against DTOs (D6)
 - [ ] Table and column inventory from entities and migrations, recorded only when needed (D7)
 - [ ] Role and permission model (D8)
 - [ ] Node version and runtime requirements (D5)

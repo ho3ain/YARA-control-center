@@ -63,16 +63,13 @@ contracts/
 
 ## 8. Contract register
 
-| ID | Title | Status | Version | Consumers | Last updated |
-| --- | --- | --- | --- | --- | --- |
-| CANDIDATE-001 | Backend OpenAPI spec `openapi/openapi-v1.yaml` in `YARA_BACKEND` (OpenAPI 3.0.0, 920 path entries, changelog version V1.7.0) | Not yet registered. Orchestrator must decide whether to adopt it as `API-001` and verify it against the source. | V1.7.0 (per its changelog) | admin, mobile | 2027-01-01 |
+| ID | Title | Status | Version | Consumers | Scope | Last updated |
+| --- | --- | --- | --- | --- | --- | --- |
+| `API-001` | Backend OpenAPI V1 (`YARA_BACKEND` → `openapi/openapi-v1.yaml`) | `APPROVED` for FEAT-001 scope (10 endpoints, section 4 of the file) | V1.7.0 | Mobile, Admin | Full spec published; consumer review only for FEAT-001 scope | 2027-01-01 |
 
-Phase 2 static evidence (approximate, not a sign-off):
-- Spec: 920 path entries, 1,084 operations. Backend code scan: about 1,035 of about 1,071 routes found in the spec. About 36 routes exist only in code and about 49 only in the spec.
-- Mobile: all 76 literal API calls match a spec path and method.
-- Admin: about 304 of about 344 path-like literals match. Most unmatched items are UI routes.
+Details, verification results, and known issues: `contracts/api/API-001-backend-openapi-v1.md`.
 
-The backend spec is **not** an `APPROVED` contract. Before approval it needs: (1) the route differences resolved by the backend agent, (2) consumer review by the mobile and admin agents, and (3) an orchestrator decision recorded as `API-001` with a `DRAFT → REVIEW → APPROVED` transition.
+Verification on 2027-01-01 (backend scripts on a read-only clone at `b37590f`): lint passed (0 errors, 133 warnings); code and spec paths match (920/920, 0 undocumented, 0 method mismatches); 2 breaking changes vs the stale V1.0.0 baseline are not yet in the changelog.
 
 ## 9. Explicit prohibitions
 
