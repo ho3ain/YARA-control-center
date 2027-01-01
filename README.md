@@ -86,6 +86,8 @@ The GitHub connection in this session could not read them while they were privat
 
 Discovery findings are recorded in `repositories/backend.md`, `repositories/mobile.md`, and `repositories/admin.md`.
 
+**Where work is tracked:** `features/` (FEAT-NNN), `tasks/` (one file per repository task, TASK-<REPO>-NNN), and `contracts/api/` (API-NNN contracts).
+
 **To start a new agent session:** open the role file in `agents/` (`orchestrator.md`, `backend-agent.md`, `mobile-agent.md`, `admin-agent.md`, or `qa-agent.md`) and copy the "Master prompt" section at its end into the new session. Items that still need reading (endpoint-level comparison, auth flows, entities, migrations, and test/CI details) remain `PENDING DISCOVERY`.
 
 **Action items for the owner:**
